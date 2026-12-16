@@ -1,0 +1,125 @@
+.admin-login-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #f5f3ef;
+}
+
+.admin-login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 42px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 15px 55px rgba(0, 0, 0, 0.07);
+}
+
+.admin-login-logo {
+    display: block;
+    margin-bottom: 35px;
+    color: #171717;
+    font-size: 30px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -1.5px;
+}
+
+.admin-login-logo span {
+    color: #b58a54;
+}
+
+.admin-login-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #f4eee5;
+    color: #9b7548;
+}
+
+.admin-login-card h1 {
+    margin: 22px 0 8px;
+    color: #171717;
+    font-size: 30px;
+}
+
+.admin-login-card > p {
+    margin-bottom: 28px;
+    color: #777;
+}
+
+.admin-login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.admin-login-card label {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+.admin-input {
+    height: 49px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 14px;
+    border: 1px solid #e5e2dc;
+    border-radius: 9px;
+    color: #888;
+}
+
+.admin-input input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.admin-login-card form button {
+    height: 50px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 9px;
+    background: #171717;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-login-card form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.admin-login-error {
+    padding: 11px;
+    border-radius: 7px;
+    background: #fff0ef;
+    color: #bd2929;
+    font-size: 13px;
+}
+
+.back-to-store {
+    display: block;
+    margin-top: 25px;
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+@media (max-width: 480px) {
+    .admin-login-card {
+        padding: 28px 22px;
+    }
+}
