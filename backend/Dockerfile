@@ -13,6 +13,17 @@ FROM eclipse-temurin:21-jre
 
 WORKDIR /app
 
+# Install TiDB Cloud CA certificate
+COPY certs/isrgrootx1.pem /tmp/isrgrootx1.pem
+
+RUN keytool -importcert -noprompt \
+    -alias isrg-root-x1 \
+    -file /tmp/isrgrootx1.pem \
+    -cacerts \
+    -storepass changeit
+
+RUN rm /tmp/isrgrootx1.pem
+
 COPY --from=build /app/target/*.jar app.jar
 
 EXPOSE 8080
