@@ -80,10 +80,18 @@ public class SupplierProductService {
             Long id,
             SupplierProduct updated) {
 
-        SupplierProduct existing = getById(id);
+        SupplierProduct existing = supplierProductRepository
+                .findByIdForUpdate(id)
+                .orElseThrow(() -> new RuntimeException(
+                        "Supplier product not found"));
+
+        if (updated.getSupplierCost() == null
+                || updated.getSupplierCost().signum() <= 0) {
+            throw new IllegalArgumentException(
+                    "Supplier cost must be greater than zero");
+        }
 
         existing.setSupplierCost(updated.getSupplierCost());
-        existing.setAvailableQuantity(updated.getAvailableQuantity());
 
         return supplierProductRepository.save(existing);
     }
@@ -94,7 +102,36 @@ public class SupplierProductService {
             SupplierProduct.AvailabilityStatus status,
             Integer quantity) {
 
-        SupplierProduct existing = getById(id);
+        SupplierProduct existing = supplierProductRepository
+                .findByIdForUpdate(id)
+                .orElseThrow(() -> new RuntimeException(
+                        "Supplier product not found"));
+
+        if (status == null) {
+            throw new IllegalArgumentException(
+                    "Availability status is required");
+        }
+
+        if (quantity == null || quantity < 0) {
+            throw new IllegalArgumentException(
+                    "Available quantity cannot be negative or null");
+        }
+
+        if (status == SupplierProduct.AvailabilityStatus.AVAILABLE
+                && quantity <= 0) {
+            throw new IllegalArgumentException(
+                    "Available products must have quantity greater than zero");
+        }
+
+        if ((status == SupplierProduct.AvailabilityStatus.OUT_OF_STOCK
+                || status == SupplierProduct.AvailabilityStatus.DISCONTINUED)
+                && quantity != 0) {
+            throw new IllegalArgumentException(
+                    "Out-of-stock or discontinued products must have zero quantity");
+        }
+
+        // Keep existing reservations, but accept the supplier's actual stock report.
+        existing.setConsumedQuantity(0);
 
         existing.setAvailabilityStatus(status);
         existing.setAvailableQuantity(quantity);

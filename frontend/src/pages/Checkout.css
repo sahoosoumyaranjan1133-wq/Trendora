@@ -1,0 +1,119 @@
+.checkout-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.35fr) minmax(270px, .8fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.checkout-form,
+.checkout-layout .cart-summary {
+    background: #fff;
+    border: 1px solid #e9e5dc;
+    padding: 26px;
+}
+
+.checkout-form h2 {
+    font-size: 19px;
+    margin: 0 0 20px;
+}
+
+.checkout-form label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 16px;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 8px;
+    padding: 13px;
+    border: 1px solid #dedbd2;
+    background: #fcfbf8;
+    font: inherit;
+    font-size: 14px;
+    outline-color: #a05e42;
+}
+
+.checkout-form textarea {
+    resize: vertical;
+}
+
+.payment-choice {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid #b47b5b;
+    padding: 15px;
+}
+
+.cod-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f3e8de;
+    display: grid;
+    place-items: center;
+    color: #9c5d3e;
+    font-weight: bold;
+}
+
+.payment-choice div {
+    flex: 1;
+}
+
+.payment-choice strong,
+.payment-choice small {
+    display: block;
+}
+
+.payment-choice small,
+.payment-note {
+    color: #777;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.selected-check {
+    color: #397b4b;
+    font-weight: bold;
+}
+
+.checkout-error {
+    padding: 12px;
+    background: #fff0ed;
+    color: #a32c21;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+.secure-note {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #777;
+    font-size: 11px;
+}
+
+.checkout-layout .cart-summary > div {
+    font-size: 12px;
+}
+
+.checkout-layout .cart-summary .summary-total {
+    font-size: 16px;
+}
+
+@media (max-width: 750px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-form,
+    .checkout-layout .cart-summary {
+        padding: 18px;
+    }
+}

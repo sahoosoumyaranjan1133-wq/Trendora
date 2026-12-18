@@ -1,0 +1,261 @@
+/* TRENDORA CUSTOMER AUTHENTICATION */
+
+.customer-auth {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f8f6f1;
+    color: #20201e;
+    font-family: inherit;
+}
+
+.auth-visual {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #ded8cc;
+}
+
+.auth-visual img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+}
+
+.auth-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.65),
+            transparent 65%);
+}
+
+.auth-visual-content {
+    position: absolute;
+    z-index: 1;
+    bottom: 70px;
+    left: 55px;
+    right: 40px;
+    color: white;
+}
+
+.auth-visual-content span {
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.auth-visual-content h2 {
+    font-size: clamp(36px, 4vw, 58px);
+    line-height: 1.1;
+    font-weight: 500;
+    margin: 18px 0;
+}
+
+.auth-visual-content p {
+    font-size: 15px;
+    color: #eeeeee;
+    line-height: 1.7;
+    max-width: 370px;
+}
+
+.auth-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 35px;
+}
+
+.auth-content {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-logo {
+    display: inline-block;
+    color: #20201e;
+    text-decoration: none;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    margin-bottom: 55px;
+}
+
+.auth-logo span {
+    color: #b38b5d;
+}
+
+.auth-eyebrow {
+    color: #a17c50;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.auth-content h1 {
+    font-size: clamp(32px, 4vw, 43px);
+    font-weight: 500;
+    letter-spacing: -1.5px;
+    margin: 13px 0;
+}
+
+.auth-description {
+    color: #77736d;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.auth-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #45433f;
+}
+
+.auth-field input {
+    width: 100%;
+    box-sizing: border-box;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid #e2ded6;
+    border-radius: 7px;
+    background: #fff;
+    color: #20201e;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-field input:focus {
+    border-color: #a17c50;
+    box-shadow: 0 0 0 3px rgba(161, 124, 80, 0.1);
+}
+
+.auth-field input::placeholder {
+    color: #aaa59c;
+}
+
+.auth-submit {
+    width: 100%;
+    min-height: 53px;
+    margin-top: 7px;
+    border: none;
+    border-radius: 7px;
+    background: #20201e;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.auth-submit:hover {
+    background: #a17c50;
+    transform: translateY(-1px);
+}
+
+.auth-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.auth-message {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 7px;
+    background: #f0ebe3;
+    color: #66513b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.auth-switch {
+    margin-top: 27px;
+    color: #77736d;
+    font-size: 13px;
+    text-align: center;
+}
+
+.auth-switch a,
+.auth-back {
+    color: #9b7549;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-switch a:hover,
+.auth-back:hover {
+    text-decoration: underline;
+}
+
+.auth-back {
+    display: block;
+    margin-top: 25px;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media (max-width: 850px) {
+    .customer-auth {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-visual {
+        min-height: 280px;
+        height: 280px;
+    }
+
+    .auth-visual-content {
+        bottom: 25px;
+        left: 25px;
+    }
+
+    .auth-visual-content h2 {
+        font-size: 32px;
+        margin: 10px 0;
+    }
+
+    .auth-visual-content p {
+        font-size: 13px;
+    }
+
+    .auth-panel {
+        padding: 40px 24px;
+    }
+
+    .auth-logo {
+        margin-bottom: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-visual {
+        min-height: 220px;
+        height: 220px;
+    }
+
+    .auth-panel {
+        padding: 30px 20px;
+    }
+
+    .auth-content h1 {
+        font-size: 32px;
+    }
+}

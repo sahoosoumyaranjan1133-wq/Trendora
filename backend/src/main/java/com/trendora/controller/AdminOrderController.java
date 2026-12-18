@@ -1,6 +1,7 @@
 
 package com.trendora.controller;
 
+import com.trendora.dto.OrderResponse;
 import com.trendora.model.Order;
 import com.trendora.model.OrderStatus;
 import com.trendora.model.PaymentStatus;
@@ -20,24 +21,26 @@ public class AdminOrderController {
 
     private final OrderService orderService;
 
-    public AdminOrderController(OrderService orderService) {
-        this.orderService = orderService;
+    public AdminOrderController(OrderService service) {
+        this.orderService = service;
     }
 
     @GetMapping
-    public List<Order> getAllOrders() {
-        return orderService.getAllOrders();
+    public List<OrderResponse> getAllOrders() {
+        return orderService.getAllOrderResponses();
     }
 
     @GetMapping("/{id}")
-    public Order getOrder(@PathVariable Long id) {
-        return orderService.getOrderById(id);
+    public OrderResponse getOrder(@PathVariable Long id) {
+        Order order = orderService.getOrderById(id);
+        return new OrderResponse(order);
     }
 
     @PatchMapping("/{id}/status")
     public Order updateStatus(
             @PathVariable Long id,
             @RequestParam OrderStatus status) {
+
         return orderService.updateOrderStatus(id, status);
     }
 
@@ -45,6 +48,7 @@ public class AdminOrderController {
     public Order updatePayment(
             @PathVariable Long id,
             @RequestParam PaymentStatus status) {
+
         return orderService.updatePaymentStatus(id, status);
     }
 
@@ -53,7 +57,10 @@ public class AdminOrderController {
             @PathVariable Long id,
             @RequestParam String courierName,
             @RequestParam String trackingNumber) {
+
         return orderService.updateTracking(
-                id, courierName, trackingNumber);
+                id,
+                courierName,
+                trackingNumber);
     }
 }

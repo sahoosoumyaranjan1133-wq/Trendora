@@ -1,9 +1,10 @@
+import API_BASE_URL from "../api";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { LockKeyhole, Mail, ArrowRight } from "lucide-react";
 import "./AdminLogin.css";
 
-const API_URL = "http://localhost:8080/api/auth/login";
+const API_URL = `${API_BASE_URL}/api/auth/login`;
 
 function AdminLogin() {
     const navigate = useNavigate();

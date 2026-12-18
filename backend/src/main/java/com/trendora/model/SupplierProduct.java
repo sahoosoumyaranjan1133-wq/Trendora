@@ -34,6 +34,10 @@ public class SupplierProduct {
     @Min(0)
     @Column(nullable = false)
     private Integer availableQuantity = 0;
+    @Column(nullable = false)
+    private Integer reservedQuantity = 0;
+    @Column(nullable = false)
+    private Integer consumedQuantity = 0;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -108,4 +112,21 @@ public class SupplierProduct {
             LocalDateTime lastAvailabilityCheck) {
         this.lastAvailabilityCheck = lastAvailabilityCheck;
     }
+
+    public Integer getReservedQuantity() {
+        return reservedQuantity;
+    }
+
+    public void setReservedQuantity(Integer reservedQuantity) {
+        this.reservedQuantity = reservedQuantity;
+    }
+
+    public Integer getConsumedQuantity() {
+        return consumedQuantity;
+    }
+
+    public void setConsumedQuantity(Integer consumedQuantity) {
+        this.consumedQuantity = consumedQuantity;
+    }
+
 }

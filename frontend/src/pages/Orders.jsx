@@ -1,3 +1,4 @@
+import API_BASE_URL from "../api";
 
 import { useEffect, useState } from "react";
 import {
@@ -10,7 +11,7 @@ import {
 } from "lucide-react";
 import "./Orders.css";
 
-const API = "http://localhost:8080/api/admin/orders";
+const API = `${API_BASE_URL}/api/admin/orders`;
 
 function Orders() {
     const [orders, setOrders] = useState([]);

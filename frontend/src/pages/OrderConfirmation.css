@@ -1,0 +1,95 @@
+.confirmation-card {
+    max-width: 650px;
+    margin: 20px auto;
+    background: #fff;
+    border: 1px solid #e9e5dc;
+    padding: 42px;
+    text-align: center;
+}
+
+.confirmation-card > svg {
+    color: #43885a;
+}
+
+.confirmation-eyebrow {
+    display: block;
+    margin-top: 18px;
+    color: #a05e42;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.confirmation-card h1 {
+    margin: 12px 0;
+    font-size: 42px;
+}
+
+.confirmation-card > p {
+    color: #777;
+    font-size: 13px;
+}
+
+.confirmation-number {
+    display: inline-block;
+    margin: 14px 0;
+    padding: 10px 18px;
+    background: #f5f1e9;
+    font-weight: 700;
+}
+
+.confirmation-details {
+    text-align: left;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding: 12px 0;
+}
+
+.confirmation-details > div,
+.confirmation-items > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    font-size: 13px;
+}
+
+.confirmation-details span {
+    color: #777;
+}
+
+.confirmation-items {
+    text-align: left;
+}
+
+.confirmation-items h2 {
+    font-size: 17px;
+}
+
+.confirmation-items > div {
+    border-bottom: 1px solid #eee;
+}
+
+.confirmation-help {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    line-height: 1.6;
+    background: #f7f4ee;
+    padding: 13px;
+}
+
+.confirmation-card .checkout-primary {
+    max-width: 250px;
+    margin: 24px auto 0;
+}
+
+@media (max-width: 600px) {
+    .confirmation-card {
+        padding: 24px 16px;
+    }
+
+    .confirmation-card h1 {
+        font-size: 34px;
+    }
+}

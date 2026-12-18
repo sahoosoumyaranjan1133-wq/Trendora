@@ -1,3 +1,4 @@
+
 package com.trendora.config;
 
 import java.util.Base64;
@@ -47,8 +48,25 @@ public class SecurityConfig {
                                 .sessionManagement(session -> session.sessionCreationPolicy(
                                                 SessionCreationPolicy.STATELESS))
                                 .authorizeHttpRequests(auth -> auth
+
                                                 .requestMatchers("/api/auth/**").permitAll()
-                                                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                                                .requestMatchers("/api/customer/auth/**").permitAll()
+                                                .requestMatchers("/api/customer/**").hasRole("CUSTOMER")
+
+                                                .requestMatchers(
+                                                                HttpMethod.POST,
+                                                                "/api/orders")
+                                                .permitAll()
+
+                                                .requestMatchers(
+                                                                HttpMethod.GET,
+                                                                "/api/orders/**")
+                                                .permitAll()
+
+                                                .requestMatchers(
+                                                                HttpMethod.OPTIONS,
+                                                                "/**")
+                                                .permitAll()
 
                                                 .requestMatchers(
                                                                 HttpMethod.GET,
@@ -57,10 +75,10 @@ public class SecurityConfig {
                                                 .permitAll()
 
                                                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
                                                 .anyRequest().authenticated())
-                                .oauth2ResourceServer(oauth2 -> oauth2
-                                                .jwt(jwt -> jwt.jwtAuthenticationConverter(
-                                                                jwtAuthenticationConverter())));
+                                .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(
+                                                jwtAuthenticationConverter())));
 
                 return http.build();
         }
@@ -86,7 +104,20 @@ public class SecurityConfig {
 
         private SecretKey getSecretKey() {
 
-                byte[] keyBytes = Base64.getDecoder().decode(jwtSecret);
+                byte[] keyBytes;
+
+                try {
+                        keyBytes = Base64.getDecoder().decode(jwtSecret);
+                } catch (IllegalArgumentException exception) {
+                        throw new IllegalStateException(
+                                        "JWT secret must be a valid Base64 string",
+                                        exception);
+                }
+
+                if (keyBytes.length < 32) {
+                        throw new IllegalStateException(
+                                        "JWT secret must contain at least 32 decoded bytes for HS256");
+                }
 
                 return new SecretKeySpec(
                                 keyBytes,
@@ -105,7 +136,8 @@ public class SecurityConfig {
                 configuration.setAllowedMethods(List.of(
                                 "GET",
                                 "POST",
-                                "PUT", "PATCH",
+                                "PUT",
+                                "PATCH",
                                 "DELETE",
                                 "OPTIONS"));
 
@@ -132,9 +164,9 @@ public class SecurityConfig {
 
                 JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
 
-                converter.setJwtGrantedAuthoritiesConverter(authoritiesConverter);
+                converter.setJwtGrantedAuthoritiesConverter(
+                                authoritiesConverter);
 
                 return converter;
         }
-
 }

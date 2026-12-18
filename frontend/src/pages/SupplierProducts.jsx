@@ -1,9 +1,10 @@
+import API_BASE_URL from "../api";
 
 import { useEffect, useState } from "react";
 import { RefreshCw, Plus, Trash2, Package } from "lucide-react";
 import "./SupplierProducts.css";
 
-const API = "http://localhost:8080/api/admin";
+const API = `${API_BASE_URL}/api/admin`;
 
 function SupplierProducts() {
     const [products, setProducts] = useState([]);
@@ -86,31 +87,41 @@ function SupplierProducts() {
     }
 
     async function updateAvailability(item, status) {
-        const enteredQuantity = window.prompt(
-            "Enter the latest quantity confirmed directly with the supplier:",
-            String(item.availableQuantity ?? 0)
-        );
+        let parsedQuantity = 0;
 
-        if (enteredQuantity === null) return;
+        if (status === "AVAILABLE") {
+            const enteredQuantity = window.prompt(
+                "Enter the quantity confirmed directly with the supplier:",
+                String(item.availableQuantity ?? 1)
+            );
 
-        const parsedQuantity = Number(enteredQuantity);
+            if (enteredQuantity === null) return;
 
-        if (!Number.isInteger(parsedQuantity) || parsedQuantity < 0) {
-            setMessage("Enter a valid non-negative whole number.");
-            return;
+            parsedQuantity = Number(enteredQuantity);
+
+            if (!Number.isInteger(parsedQuantity) || parsedQuantity <= 0) {
+                setMessage("Available quantity must be a whole number greater than zero.");
+                return;
+            }
         }
 
         try {
+            const params = new URLSearchParams({
+                status,
+                quantity: String(parsedQuantity),
+            });
+
             const response = await fetch(
-                `${API}/supplier-products/${item.id}/availability?status=${status}&quantity=${parsedQuantity}`,
+                `${API}/supplier-products/${item.id}/availability?${params}`,
                 { method: "PATCH", headers }
             );
 
             if (!response.ok) {
-                throw new Error("Could not update supplier availability.");
+                const errorText = await response.text();
+                throw new Error(errorText || "Could not update supplier availability.");
             }
 
-            setMessage("Supplier availability record updated.");
+            setMessage(`Supplier availability updated to ${status}.`);
             await loadData();
         } catch (error) {
             setMessage(error.message);
@@ -173,7 +184,9 @@ function SupplierProducts() {
         }
     }
 
-    if (loading) return <div className="sp-page">Loading supplier products...</div>;
+    if (loading) {
+        return <div className="sp-page">Loading supplier products...</div>;
+    }
 
     return (
         <div className="sp-page">
@@ -181,7 +194,7 @@ function SupplierProducts() {
                 <div>
                     <span className="sp-eyebrow">TRENDORA ADMIN</span>
                     <h1>Supplier Products</h1>
-                    <p>Connect store products with supplier offers and availability.</p>
+                    <p>Manage supplier offers, stock reservations and fulfilment.</p>
                 </div>
 
                 <button className="sp-refresh" onClick={ loadData }>
@@ -259,13 +272,13 @@ function SupplierProducts() {
                 </form>
 
                 <p className="sp-note">
-                    New links start as UNKNOWN. A supplier's verified status does
-                    not automatically verify its product stock or fulfilment.
+                    New links start as UNKNOWN. Supplier verification does not
+                    automatically verify individual product stock or fulfilment.
                 </p>
             </section>
 
             <section className="sp-card">
-                <h2><Package size={ 19 } /> Supplier Product Links</h2>
+                <h2><Package size={ 19 } /> Supplier Inventory</h2>
 
                 { links.length === 0 ? (
                     <p>No supplier products linked yet.</p>
@@ -278,49 +291,89 @@ function SupplierProducts() {
                                     <th>Supplier</th>
                                     <th>Selling Price</th>
                                     <th>Supplier Cost</th>
-                                    <th>Reported Qty</th>
+                                    <th>Reported</th>
+                                    <th>Reserved</th>
+                                    <th>Consumed</th>
+                                    <th>Sellable</th>
+                                    <th>Shortage</th>
                                     <th>Availability</th>
+                                    <th>Last Checked</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
 
                             <tbody>
-                                { links.map((item) => (
-                                    <tr key={ item.id }>
-                                        <td>{ item.product?.name ?? "—" }</td>
-                                        <td>{ item.supplier?.name ?? "—" }</td>
-                                        <td>₹{ item.product?.price ?? "—" }</td>
-                                        <td>₹{ item.supplierCost }</td>
-                                        <td>{ item.availableQuantity }</td>
-                                        <td>
-                                            <span className={ `sp-status ${item.availabilityStatus?.toLowerCase()}` }>
-                                                { item.availabilityStatus }
-                                            </span>
-                                            <div className="sp-actions">
-                                                <button onClick={ () => updateAvailability(item, "AVAILABLE") }>
-                                                    Available
-                                                </button>
-                                                <button onClick={ () => updateAvailability(item, "OUT_OF_STOCK") }>
-                                                    Out of stock
-                                                </button>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div className="sp-actions">
-                                                <button onClick={ () => updateCost(item) }>
-                                                    Edit cost
-                                                </button>
-                                                <button
-                                                    className="sp-delete"
-                                                    onClick={ () => deleteLink(item.id) }
-                                                    title="Remove link"
-                                                >
-                                                    <Trash2 size={ 16 } />
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                )) }
+                                { links.map((item) => {
+                                    const reported = Number(item.availableQuantity ?? 0);
+                                    const reserved = Number(item.reservedQuantity ?? 0);
+                                    const consumed = Number(item.consumedQuantity ?? 0);
+
+                                    const sellable = Math.max(
+                                        0,
+                                        reported - reserved - consumed
+                                    );
+
+                                    const shortage = Math.max(
+                                        0,
+                                        reserved + consumed - reported
+                                    );
+
+                                    return (
+                                        <tr key={ item.id }>
+                                            <td>{ item.product?.name ?? "—" }</td>
+                                            <td>{ item.supplier?.name ?? "—" }</td>
+                                            <td>₹{ item.product?.price ?? "—" }</td>
+                                            <td>₹{ item.supplierCost ?? "—" }</td>
+                                            <td>{ reported }</td>
+                                            <td>{ reserved }</td>
+                                            <td>{ consumed }</td>
+                                            <td><strong>{ sellable }</strong></td>
+                                            <td>
+                                                { shortage > 0 ? (
+                                                    <strong className="sp-shortage">
+                                                        { shortage }
+                                                    </strong>
+                                                ) : "0" }
+                                            </td>
+                                            <td>
+                                                <span className={ `sp-status ${item.availabilityStatus?.toLowerCase()}` }>
+                                                    { item.availabilityStatus }
+                                                </span>
+                                            </td>
+                                            <td>
+                                                { item.lastAvailabilityCheck
+                                                    ? new Date(item.lastAvailabilityCheck).toLocaleString("en-IN")
+                                                    : "Never checked" }
+                                            </td>
+                                            <td>
+                                                <div className="sp-actions">
+                                                    <button onClick={ () => updateAvailability(item, "AVAILABLE") }>
+                                                        Available
+                                                    </button>
+                                                    <button onClick={ () => updateAvailability(item, "OUT_OF_STOCK") }>
+                                                        Out of stock
+                                                    </button>
+                                                    <button onClick={ () => updateAvailability(item, "UNKNOWN") }>
+                                                        Unknown
+                                                    </button>
+                                                    <button onClick={ () => updateAvailability(item, "DISCONTINUED") }>
+                                                        Discontinued
+                                                    </button>
+                                                    <button onClick={ () => updateCost(item) }>
+                                                        Edit cost
+                                                    </button>
+                                                    <button
+                                                        className="sp-delete"
+                                                        onClick={ () => deleteLink(item.id) }
+                                                        title="Remove link"
+                                                    >
+                                                        <Trash2 size={ 16 } />
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    );
+                                }) }
                             </tbody>
                         </table>
                     </div>

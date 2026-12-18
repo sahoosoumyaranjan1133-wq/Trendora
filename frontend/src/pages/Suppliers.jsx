@@ -1,3 +1,4 @@
+import API_BASE_URL from "../api";
 
 import { useEffect, useState } from "react";
 import {
@@ -14,7 +15,7 @@ import {
 
 import "./Suppliers.css";
 
-const API_URL = "http://localhost:8080/api/admin/suppliers";
+const API_URL = `${API_BASE_URL}/api/admin/suppliers`;
 
 const emptyForm = {
     name: "",
