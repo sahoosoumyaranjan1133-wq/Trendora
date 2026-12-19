@@ -3,14 +3,12 @@ package com.trendora.repository;
 
 import com.trendora.model.SupplierProduct;
 
-import jakarta.persistence.LockModeType;
-
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface SupplierProductRepository
                 extends JpaRepository<SupplierProduct, Long> {
@@ -23,14 +21,23 @@ public interface SupplierProductRepository
                         Long supplierId,
                         Long productId);
 
-        @Lock(LockModeType.PESSIMISTIC_WRITE)
-        @Query("SELECT sp FROM SupplierProduct sp WHERE sp.product.id = :productId")
+        // Lock supplier stock rows using TiDB-compatible SQL.
+        @Query(value = """
+                        SELECT *
+                        FROM supplier_products
+                        WHERE product_id = :productId
+                        FOR UPDATE
+                        """, nativeQuery = true)
         List<SupplierProduct> findByProductIdForUpdate(
                         @Param("productId") Long productId);
 
-        @Lock(LockModeType.PESSIMISTIC_WRITE)
-        @Query("SELECT sp FROM SupplierProduct sp WHERE sp.id = :id")
-        java.util.Optional<SupplierProduct> findByIdForUpdate(
+        // Lock a single supplier stock row.
+        @Query(value = """
+                        SELECT *
+                        FROM supplier_products
+                        WHERE id = :id
+                        FOR UPDATE
+                        """, nativeQuery = true)
+        Optional<SupplierProduct> findByIdForUpdate(
                         @Param("id") Long id);
-
 }
