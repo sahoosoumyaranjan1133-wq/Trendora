@@ -242,8 +242,15 @@ function Storefront() {
           { menuOpen ? <X /> : <Menu /> }
         </button>
 
-        <a className="logo" href="#home">
-          trendora<span>.</span>
+        <a className="logo trendora-brand" href="#home">
+          <img
+            src="/trendora-icon-192.png"
+            alt="Trendora"
+            className="trendora-logo-icon"
+          />
+          <span className="trendora-wordmark">
+            trendora<span>.</span>
+          </span>
         </a>
 
         <nav className={ menuOpen ? "nav-links open" : "nav-links" }>
@@ -944,8 +951,15 @@ function Storefront() {
 
       <footer className="footer">
 
-        <a className="logo footer-logo" href="#home">
-          trendora<span>.</span>
+        <a className="logo footer-logo trendora-brand" href="#home">
+          <img
+            src="/trendora-icon-192.png"
+            alt="Trendora"
+            className="trendora-logo-icon"
+          />
+          <span className="trendora-wordmark">
+            trendora<span>.</span>
+          </span>
         </a>
 
         <p>Discover. Desire. Delivered.</p>
