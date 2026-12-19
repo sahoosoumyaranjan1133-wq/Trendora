@@ -51,6 +51,7 @@ public class SecurityConfig {
 
                                                 .requestMatchers("/api/auth/**").permitAll()
                                                 .requestMatchers("/api/customer/auth/**").permitAll()
+                                                .requestMatchers("/error").permitAll()
                                                 .requestMatchers("/api/customer/**").hasRole("CUSTOMER")
 
                                                 .requestMatchers(
